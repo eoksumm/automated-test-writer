@@ -1,0 +1,113 @@
+{
+  "model": "gemma-4-26b-a4b-it-qat-q4_0",
+  "runs": [
+    {
+      "seed": 11,
+      "function": "shipping_cents",
+      "mode": "code",
+      "raw": "```json\n{\"cases\":[{\"args\":[5000, false],\"expected\":0},{\"args\":[4999, false],\"expected\":495},{\"args\":[5000, true],\"expected\":300},{\"args\":[4999, true],\"expected\":795},{\"args\":[0, false],\"expected\":495},{\"args\":[0, true],\"expected\":795},{\"args\":[1000000, false],\"expected\":0},{\"args\":[1000000, true],\"expected\":300}]}\n```"
+    },
+    {
+      "seed": 11,
+      "function": "shipping_cents",
+      "mode": "rules",
+      "raw": "```json\n{\"cases\":[{\"args\":[4999, false],\"expected\":495},{\"args\":[5000, false],\"expected\":0},{\"args\":[4999, true],\"expected\":795},{\"args\":[5000, true],\"expected\":300},{\"args\":[0, false],\"expected\":495},{\"args\":[0, true],\"expected\":795},{\"args\":[1000000, false],\"expected\":0},{\"args\":[1000000, true],\"expected\":300}]}\n```"
+    },
+    {
+      "seed": 11,
+      "function": "discount_cents",
+      "mode": "code",
+      "raw": "```json\n{\n  \"cases\": [\n    {\n      \"args\": [1000, 1],\n      \"expected\": 0\n    },\n    {\n      \"args\": [1000, 4],\n      \"expected\": 0\n    },\n    {\n      \"args\": [1000, 5],\n      \"expected\": 50\n    },\n    {\n      \"args\": [1000, 9],\n      \"expected\": 50\n    },\n    {\n      \"args\": [1000, 10],\n      \"expected\": 150\n    },\n    {\n      \"args\": [50000, 10],\n      \"expected\": 2000\n    },\n    {\n      \"args\": [1000, 10],\n      \"expected\": 150\n    },\n    {\n      \"args\": [500, 5],\n      \"expected\": 25\n    }\n  ]\n}\n```"
+    },
+    {
+      "seed": 11,
+      "function": "discount_cents",
+      "mode": "rules",
+      "raw": "```json\n{\"cases\":[{\"args\":[1000, 4],\"expected\":0},{\"args\":[1000, 5],\"expected\":50},{\"args\":[1000, 9],\"expected\":45},{\"args\":[1000, 10],\"expected\":150},{\"args\":[20000, 10],\"expected\":2000},{\"args\":[1000, 10],\"expected\":150},{\"args\":[500, 5],\"expected\":25},{\"args\":[15000, 15],\"expected\":2000}]}\n```"
+    },
+    {
+      "seed": 11,
+      "function": "refund_cents",
+      "mode": "code",
+      "raw": "```json\n{\"cases\":[{\"args\":[1000, 5],\"expected\":1000},{\"args\":[1000, 15],\"expected\":500},{\"args\":[1000, 31],\"expected\":0},{\"args\":[400, 15],\"expected\":0},{\"args\":[400, 5],\"expected\":400},{\"args\":[1000000, 15],\"expected\":500},{\"args\":[1000000, 30],\"expected\":999500},{\"args\":[0, 10],\"expected\":0}]}\n```"
+    },
+    {
+      "seed": 11,
+      "function": "refund_cents",
+      "mode": "rules",
+      "raw": "```json\n{\"cases\":[{\"args\":[1000, 10],\"expected\":1000},{\"args\":[1000, 14],\"expected\":1000},{\"args\":[1000, 15],\"expected\":500},{\"args\":[1000, 30],\"expected\":500},{\"args\":[300, 15],\"expected\":0},{\"args\":[300, 30],\"expected\":0},{\"args\":[1000, 31],\"expected\":0},{\"args\":[0, 5],\"expected\":0}]}\n```"
+    },
+    {
+      "seed": 23,
+      "function": "shipping_cents",
+      "mode": "code",
+      "raw": "```json\n{\n  \"cases\": [\n    {\n      \"args\": [\n        4999,\n        false\n      ],\n      \"expected\": 495\n    },\n    {\n      \"args\": [\n        4999,\n        true\n      ],\n      \"expected\": 795\n    },\n    {\n      \"args\": [\n        5000,\n        false\n    ],\n    \"expected\": 0\n    },\n    {\n      \"args\": [\n        5000,\n        true\n    ],\n    \"expected\": 300\n    },\n    {\n      \"args\": [\n        1000000,\n        false\n    ],\n    \"expected\": 0\n    },\n    {\n      \"args\": [\n        1000000,\n        true\n    ],\n    \"expected\": 300\n    },\n    {\n      \"args\": [\n        0,\n        false\n    ],\n    \"expected\": 495\n    },\n    {\n      \"args\": [\n        0,\n        true\n    ],\n    \"expected\": 795\n    }\n  ]\n}\n```"
+    },
+    {
+      "seed": 23,
+      "function": "shipping_cents",
+      "mode": "rules",
+      "raw": "```json\n{\n  \"cases\": [\n    {\n      \"args\": [\n        4999,\n        false\n      ],\n      \"expected\": 495\n    },\n    {\n      \"args\": [\n        5000,\n        false\n      ],\n      \"expected\": 0\n    },\n    {\n      \"args\": [\n        4999,\n        true\n      ],\n      \"expected\": 795\n    },\n    {\n      \"args\": [\n        5000,\n        true\n      ],\n      \"expected\": 300\n    },\n    {\n      \"args\": [\n        0,\n        false\n      ],\n      \"expected\": 495\n    },\n    {\n      \"args\": [\n        0,\n        true\n      ],\n      \"expected\": 795\n    },\n    {\n      \"args\": [\n        1000000,\n        false\n      ],\n      \"expected\": 0\n    },\n    {\n      \"args\": [\n        1000000,\n        true\n      ],\n      \"expected\": 300\n    }\n  ]\n}\n```"
+    },
+    {
+      "seed": 23,
+      "function": "discount_cents",
+      "mode": "code",
+      "raw": "```json\n{\n  \"cases\": [\n    {\n      \"args\": [1000, 1],\n      \"expected\": 0\n    },\n    {\n      \"args\": [1000, 5],\n      \"expected\": 50\n    },\n    {\n      \"args\": [1000, 9],\n      \"expected\": 50\n    },\n    {\n      \"args\": [1000, 10],\n      \"expected\": 150\n    },\n    {\n      \"args\": [1000, 100],\n      \"expected\": 150\n    },\n    {\n      \"args\": [50000, 10],\n      \"expected\": 2000\n    },\n    {\n      \"args\": [50000, 5],\n      \"expected\": 2500\n    },\n    {\n      \"args\": [1000000, 10],\n      \"expected\": 2000\n    }\n  ]\n}\n```"
+    },
+    {
+      "seed": 23,
+      "function": "discount_cents",
+      "mode": "rules",
+      "raw": "```json\n{\n  \"cases\": [\n    {\n      \"args\": [1000, 4],\n      \"expected\": 0\n    },\n    {\n      \"args\": [1000, 5],\n      \"expected\": 50\n    },\n    {\n      \"args\": [1000, 9],\n      \"expected\": 50\n    },\n    {\n      \"args\": [1000, 10],\n      \"expected\": 150\n    },\n    {\n      \"args\": [1000, 15],\n      \"expected\": 150\n    },\n    {\n      \"args\": [20000, 10],\n      \"expected\": 2000\n    },\n    {\n      \"args\": [1500, 10],\n      \"expected\": 225\n    },\n    {\n      \"args\": [1, 10],\n      \"expected\": 0\n    }\n  ]\n}\n```"
+    },
+    {
+      "seed": 23,
+      "function": "refund_cents",
+      "mode": "code",
+      "raw": "```json\n{\n  \"cases\": [\n    {\n      \"args\": [1000, 10],\n      \"expected\": 1000\n    },\n    {\n      \"args\": [1000, 14],\n      \"expected\": 1000\n    },\n    {\n      \"args\": [1000, 15],\n      \"expected\": 500\n    },\n    {\n      \"args\": [300, 15],\n      \"expected\": 0\n    },\n    {\n      \"args\": [1000, 30],\n      \"expected\": 500\n    },\n    {\n      \"args\": [1000, 31],\n      \"expected\": 0\n    },\n    {\n      \"args\": [500, 20],\n      \"expected\": 0\n    },\n    {\n      \"args\": [0, 5],\n      \"expected\": 0\n    }\n  ]\n}\n```"
+    },
+    {
+      "seed": 23,
+      "function": "refund_cents",
+      "mode": "rules",
+      "raw": "```json\n{\n  \"cases\": [\n    {\n      \"args\": [1000, 10],\n      \"expected\": 1000\n    },\n    {\n      \"args\": [1000, 14],\n      \"expected\": 1000\n    },\n    {\n      \"args\": [1000, 15],\n      \"expected\": 500\n    },\n    {\n      \"args\": [1000, 30],\n      \"expected\": 500\n    },\n    {\n      \"args\": [1000, 31],\n      \"expected\": 0\n    },\n    {\n      \"args\": [300, 20],\n      \"expected\": 0\n    },\n    {\n      \"args\": [450, 15],\n      \"expected\": 0\n    },\n    {\n      \"args\": [500, 15],\n      \"expected\": 0\n    }\n  ]\n}\n```"
+    },
+    {
+      "seed": 37,
+      "function": "shipping_cents",
+      "mode": "code",
+      "raw": "```json\n{\n  \"cases\": [\n    {\n      \"args\": [4999, false],\n      \"expected\": 495\n    },\n    {\n      \"args\": [5000, false],\n      \"expected\": 0\n    },\n    {\n      \"args\": [5000, true],\n      \"expected\": 300\n    },\n    {\n      \"args\": [4999, true],\n      \"expected\": 795\n    },\n    {\n      \"args\": [0, false],\n      \"expected\": 495\n    },\n    {\n      \"args\": [1000000, false],\n      \"expected\": 0\n    },\n    {\n      \"args\": [1000000, true],\n      \"expected\": 300\n    },\n    {\n      \"args\": [5000, false],\n      \"expected\": 0\n    }\n  ]\n}\n```"
+    },
+    {
+      "seed": 37,
+      "function": "shipping_cents",
+      "mode": "rules",
+      "raw": "```json\n{\n  \"cases\": [\n    {\n      \"args\": [4999, false],\n      \"expected\": 495\n    },\n    {\n      \"args\": [5000, false],\n      \"expected\": 0\n    },\n    {\n      \"args\": [4999, true],\n      \"expected\": 795\n    },\n    {\n      \"args\": [5000, true],\n      \"expected\": 300\n    },\n    {\n      \"args\": [0, false],\n      \"expected\": 495\n    },\n    {\n      \"args\": [0, true],\n      \"expected\": 795\n    },\n    {\n      \"args\": [1000000, false],\n      \"expected\": 0\n    },\n    {\n      \"args\": [1000000, true],\n      \"expected\": 300\n    }\n  ]\n}\n```"
+    },
+    {
+      "seed": 37,
+      "function": "discount_cents",
+      "mode": "code",
+      "raw": "```json\n{\n  \"cases\": [\n    {\n      \"args\": [\n        1000,\n        1\n      ],\n      \"expected\": 0\n    },\n    {\n      \"args\": [\n        1000,\n        4\n      ],\n      \"expected\": 0\n    },\n    {\n      \"args\": [\n        1000,\n        5\n      ],\n      \"expected\": 50\n    },\n    {\n      \"args\": [\n        1000,\n        9\n      ],\n      \"expected\": 50\n    },\n    {\n      \"args\": [\n        1000,\n        10\n      ],\n      \"expected\": 150\n    },\n    {\n      \"args\": [\n        1000,\n        100\n      ],\n      \"expected\": 150\n    },\n    {\n      \"args\": [\n        50000,\n        10\n      ],\n      \"expected\": 2000\n    },\n    {\n      \"args\": [\n        50000,\n        5\n      ],\n      \"expected\": 2500\n    }\n  ]\n}\n```"
+    },
+    {
+      "seed": 37,
+      "function": "discount_cents",
+      "mode": "rules",
+      "raw": "```json\n{\n  \"cases\": [\n    {\n      \"args\": [\n      1000,\n      4\n      ],\n      \"expected\": 0\n    },\n    {\n      \"args\": [\n      1000,\n      5\n      ],\n      \"expected\": 50\n    },\n    {\n      \"args\": [\n      1000,\n      9\n      ],\n      \"expected\": 50\n    },\n    {\n      \"args\": [\n      1000,\n      10\n      ],\n      \"expected\": 150\n    },\n    {\n      \"args\": [\n      1000,\n      11\n      ],\n      \"expected\": 150\n    },\n    {\n      \"args\": [\n      20000,\n      10\n      ],\n      \"expected\": 2000\n    },\n    {\n      \"args\": [\n      50000,\n      10\n      ],\n      \"expected\": 2000\n    },\n    {\n      \"args\": [\n      1005,\n      5\n      ],\n      \"expected\": 50\n    }\n  ]\n}\n```"
+    },
+    {
+      "seed": 37,
+      "function": "refund_cents",
+      "mode": "code",
+      "raw": "```json\n{\n  \"cases\": [\n    {\n      \"args\": [1000, 5],\n      \"expected\": 1000\n    },\n    {\n      \"args\": [1000, 14],\n      \"expected\": 1000\n    },\n    {\n      \"args\": [1000, 15],\n      \"expected\": 500\n    },\n    {\n      \"args\": [300, 15],\n      \"expected\": 0\n    },\n    {\n      \"args\": [1000, 30],\n      \"expected\": 500\n    },\n    {\n      \"args\": [1000, 31],\n      \"expected\": 0\n    },\n    {\n      \"args\": [0, 5],\n      \"expected\": 0\n    },\n    {\n      \"args\": [500, 20],\n      \"expected\": 0\n    }\n  ]\n}\n```"
+    },
+    {
+      "seed": 37,
+      "function": "refund_cents",
+      "mode": "rules",
+      "raw": "```json\n{\n  \"cases\": [\n    {\n      \"args\": [1000, 14],\n      \"expected\": 1000\n    },\n    {\n      \"args\": [1000, 15],\n      \"expected\": 500\n    },\n    {\n      \"args\": [300, 20],\n      \"expected\": 0\n    },\n    {\n      \"args\": [1000, 30],\n      \"expected\": 500\n    },\n    {\n      \"args\": [1000, 31],\n      \"expected\": 0\n    },\n    {\n      \"args\": [0, 5],\n      \"expected\": 0\n    },\n    {\n      \"args\": [500, 15],\n      \"expected\": 0\n    },\n    {\n      \"args\": [1000000, 15],\n      \"expected\": 999500\n    }\n  ]\n}\n```"
+    }
+  ]
+}
